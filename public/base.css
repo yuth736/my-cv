@@ -1,0 +1,12 @@
+body { margin: 0; background: #e9ecef; }
+.toolbar { text-align: center; padding: 12px; background: #222; }
+.toolbar a, .toolbar button {
+  color: #fff; background: #444; border: none; padding: 8px 18px;
+  margin: 0 5px; text-decoration: none; font-size: 14px; cursor: pointer;
+}
+.cv { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+@media print {
+  .toolbar { display: none; }
+  body { background: #fff; }
+  .cv { margin: 0 !important; box-shadow: none !important; }
+}

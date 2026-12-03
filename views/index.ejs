@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV Builder</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 700px; margin: 30px auto; padding: 0 20px; }
+    label { display: block; margin-top: 15px; font-weight: bold; }
+    input[type=text], input[type=email], textarea { width: 100%; padding: 8px; box-sizing: border-box; }
+    .templates label { display: inline-block; margin-right: 20px; font-weight: normal; }
+    button { margin-top: 25px; padding: 12px 30px; font-size: 16px; cursor: pointer; }
+    small { color: #666; font-weight: normal; }
+  </style>
+</head>
+<body>
+  <h1>CV Builder</h1>
+  <form action="/preview" method="POST">
+    <label>Full name <input type="text" name="name" required></label>
+    <label>Job title <input type="text" name="title"></label>
+    <label>Email <input type="email" name="email"></label>
+    <label>Phone <input type="text" name="phone"></label>
+    <label>Location <input type="text" name="location"></label>
+    <label>About me <textarea name="about" rows="3"></textarea></label>
+    <label>Skills <small>(separate with commas)</small>
+      <input type="text" name="skills" placeholder="HTML, CSS, JavaScript, Node.js">
+    </label>
+    <label>Experience <small>(one per line: Role | Company | Years | Details)</small>
+      <textarea name="experience" rows="4" placeholder="Web Developer | ABC Company | 2023-2025 | Built company websites"></textarea>
+    </label>
+    <label>Education <small>(one per line: Degree | School | Years)</small>
+      <textarea name="education" rows="3" placeholder="Bachelor of IT | RUPP | 2019-2023"></textarea>
+    </label>
+
+    <label>Choose a template</label>
+    <div class="templates">
+      <% templates.forEach((t, i) => { %>
+        <label><input type="radio" name="template" value="<%= t %>" <%= i === 0 ? 'checked' : '' %>> <%= t %></label>
+      <% }) %>
+    </div>
+
+    <button type="submit">Create my CV</button>
+  </form>
+</body>
+</html>

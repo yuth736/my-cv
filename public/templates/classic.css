@@ -1,0 +1,6 @@
+.cv { max-width: 800px; margin: 20px auto; padding: 40px; background: #fff; font-family: Georgia, serif; color: #222; line-height: 1.6; }
+.cv header { text-align: center; border-bottom: 2px solid #333; padding-bottom: 15px; }
+.cv h1 { margin: 0; }
+.cv h2 { border-bottom: 1px solid #ccc; margin-top: 25px; text-transform: uppercase; font-size: 18px; }
+.cv .skills { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 25px; }
+.cv .years { color: #666; font-size: 14px; }

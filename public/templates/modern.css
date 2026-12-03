@@ -1,0 +1,8 @@
+.cv { max-width: 800px; margin: 20px auto; padding-bottom: 30px; background: #fff; font-family: Arial, sans-serif; color: #222; line-height: 1.6; }
+.cv header { background: #1f4e79; color: #fff; padding: 30px 40px; }
+.cv h1 { margin: 0; }
+.cv section { padding: 0 40px; }
+.cv h2 { color: #1f4e79; border-left: 5px solid #1f4e79; padding-left: 10px; margin-top: 25px; }
+.cv .skills { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.cv .skills li { background: #e3edf7; padding: 4px 14px; border-radius: 15px; }
+.cv .years { color: #666; font-size: 14px; }

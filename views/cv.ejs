@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= cv.name %> - CV</title>
+  <link rel="stylesheet" href="/base.css">
+  <link rel="stylesheet" href="/templates/<%= template %>.css">
+</head>
+<body>
+  <div class="toolbar">
+    <a href="/">Back</a>
+    <button onclick="window.print()">Download PDF / Print</button>
+  </div>
+
+  <div class="cv">
+    <header>
+      <h1><%= cv.name %></h1>
+      <p class="title"><%= cv.title %></p>
+      <p class="contact">
+        <%= [cv.email, cv.phone, cv.location].filter(Boolean).join('  |  ') %>
+      </p>
+    </header>
+
+    <% if (cv.about) { %>
+    <section>
+      <h2>About Me</h2>
+      <p><%= cv.about %></p>
+    </section>
+    <% } %>
+
+    <% if (cv.skills.length) { %>
+    <section>
+      <h2>Skills</h2>
+      <ul class="skills">
+        <% cv.skills.forEach(s => { %><li><%= s %></li><% }) %>
+      </ul>
+    </section>
+    <% } %>
+
+    <% if (cv.experience.length) { %>
+    <section>
+      <h2>Experience</h2>
+      <% cv.experience.forEach(e => { %>
+        <div class="item">
+          <h3><%= e.role %><%= e.company ? ' - ' + e.company : '' %></h3>
+          <span class="years"><%= e.years %></span>
+          <p><%= e.details %></p>
+        </div>
+      <% }) %>
+    </section>
+    <% } %>
+
+    <% if (cv.education.length) { %>
+    <section>
+      <h2>Education</h2>
+      <% cv.education.forEach(e => { %>
+        <div class="item">
+          <h3><%= e.degree %><%= e.school ? ' - ' + e.school : '' %></h3>
+          <span class="years"><%= e.years %></span>
+        </div>
+      <% }) %>
+    </section>
+    <% } %>
+  </div>
+</body>
+</html>
